@@ -29,6 +29,7 @@ export function LocationTab({ context }: TabComponentProps) {
                   placeholder="Введите адрес" 
                   className="h-11"
                   {...field}
+                  value={field.value ?? ''}
                   onChange={(e) => {
                     field.onChange(e)
                     setSelectedAddress(e.target.value)
@@ -57,7 +58,11 @@ export function LocationTab({ context }: TabComponentProps) {
                     placeholder="55.7711953"
                     className="h-11"
                     {...field}
-                    onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                    value={field.value ?? ''}
+                    onChange={(e) => {
+                      const value = e.target.value === '' ? undefined : parseFloat(e.target.value)
+                      field.onChange(value)
+                    }}
                   />
                 </FormControl>
                 <FormMessage />
@@ -78,7 +83,11 @@ export function LocationTab({ context }: TabComponentProps) {
                     placeholder="49.1021179"
                     className="h-11"
                     {...field}
-                    onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                    value={field.value ?? ''}
+                    onChange={(e) => {
+                      const value = e.target.value === '' ? undefined : parseFloat(e.target.value)
+                      field.onChange(value)
+                    }}
                   />
                 </FormControl>
                 <FormMessage />

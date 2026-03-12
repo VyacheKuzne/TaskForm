@@ -23,7 +23,7 @@ export default function CreateProductPage() {
 
       <div className="bg-card rounded-lg shadow-sm p-6">
         {/* Используем cancelUrl вместо onCancel */}
-        <ProductForm cancelUrl="/products" />
+        <ProductForm/>
       </div>
     </div>
   )

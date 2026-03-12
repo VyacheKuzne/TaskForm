@@ -3,19 +3,17 @@
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useQuery, useMutation } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 
 import { Form } from '@/components/ui/form'
 import { FormTabs } from './form-tabs'
 import { FormActions } from './form-actions'
-import { ProductFormSkeleton } from './form-skeleton'
 import { ProductFormContextType } from './types'
 
 import { productSchema, ProductFormValues } from '@/lib/validations/product-schema'
 import { api } from '@/services/api'
-import { Category, Unit } from '@/types/product'
 import { generateCode } from '@/lib/utils'
 import { useDebounce } from '@/hooks/use-debounce'
 
@@ -24,6 +22,23 @@ interface ProductFormProps {
   cancelUrl?: string
 }
 
+// Временные данные для категорий и единиц измерения
+const MOCK_CATEGORIES = [
+  { id: 1, name: 'Электроника' },
+  { id: 2, name: 'Одежда' },
+  { id: 3, name: 'Дом и сад' },
+  { id: 4, name: 'Спорт' },
+  { id: 5, name: 'Книги' },
+]
+
+const MOCK_UNITS = [
+  { id: 1, name: 'штука', abbreviation: 'шт' },
+  { id: 2, name: 'килограмм', abbreviation: 'кг' },
+  { id: 3, name: 'литр', abbreviation: 'л' },
+  { id: 4, name: 'метр', abbreviation: 'м' },
+  { id: 5, name: 'пара', abbreviation: 'пар' },
+]
+
 export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -31,7 +46,6 @@ export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
   const [selectedAddress, setSelectedAddress] = useState(initialData?.address || '')
   const debouncedAddress = useDebounce(selectedAddress, 1000)
 
-  // Явно указываем тип для form
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
     defaultValues: {
@@ -56,30 +70,10 @@ export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
     },
   })
 
-  // Загрузка категорий
-  const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: async () => {
-      const response = await api.get('/categories/')
-      return response.data
-    },
-    staleTime: 5 * 60 * 1000,
-  })
-
-  // Загрузка единиц измерения
-  const { data: units = [], isLoading: unitsLoading } = useQuery<Unit[]>({
-    queryKey: ['units'],
-    queryFn: async () => {
-      const response = await api.get('/units/')
-      return response.data
-    },
-    staleTime: 5 * 60 * 1000,
-  })
-
   // Мутация для создания товара
   const mutation = useMutation({
     mutationFn: async (data: ProductFormValues) => {
-      const response = await api.post('/nomenclature/', data)
+      const response = await api.post('/nomenclature/', [data])
       return response.data
     },
     onSuccess: () => {
@@ -89,7 +83,7 @@ export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
       if (cancelUrl) {
         router.push(cancelUrl)
       } else {
-        router.push('/products')
+       console.log('ошибка')
       }
       router.refresh()
     },
@@ -160,7 +154,6 @@ export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
     }
   }
 
-  // Явно типизируем onSubmit
   const onSubmit = async (data: ProductFormValues) => {
     setIsSubmitting(true)
     try {
@@ -172,8 +165,8 @@ export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
 
   const context: ProductFormContextType = {
     form,
-    categories,
-    units,
+    categories: MOCK_CATEGORIES,
+    units: MOCK_UNITS,
     isSubmitting,
     seoKeywords,
     setSeoKeywords,
@@ -182,10 +175,6 @@ export function ProductForm({ initialData, cancelUrl }: ProductFormProps) {
     onGenerateCode: handleGenerateCode,
     selectedAddress,
     setSelectedAddress,
-  }
-
-  if (categoriesLoading || unitsLoading) {
-    return <ProductFormSkeleton />
   }
 
   return (

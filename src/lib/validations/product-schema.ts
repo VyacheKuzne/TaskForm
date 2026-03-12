@@ -41,7 +41,7 @@ export const productSchema = z.object({
     })
     .positive('Выберите категорию'),
   
-  cashback_type: z.enum(['lcard_cashback', 'no_cashback', 'fixed'], {
+  cashback_type: z.enum(['percent', 'const', 'no_cashback', 'lcard_cashback'], {
     required_error: 'Выберите тип кэшбэка',
   }),
   

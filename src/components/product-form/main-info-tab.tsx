@@ -55,7 +55,7 @@ export function MainInfoTab({ context }: TabComponentProps) {
                   </FormControl>
                   <TooltipProvider>
                     <Tooltip>
-                      <TooltipTrigger>
+                      <TooltipTrigger asChild>
                         <Button 
                           type="button" 
                           variant="outline"
@@ -108,12 +108,12 @@ export function MainInfoTab({ context }: TabComponentProps) {
               <FormItem>
                 <FormLabel>Категория</FormLabel>
                 <Select 
-                 onValueChange={(value: string | null) => {
-          if (value) {
-            field.onChange(parseInt(value, 10));
-          }
-        }}
-        value={field.value?.toString() ?? ""}
+                  onValueChange={(value: string) => {
+                    if (value) {
+                      field.onChange(parseInt(value, 10))
+                    }
+                  }}
+                  value={field.value?.toString() ?? ""}
                 >
                   <FormControl>
                     <SelectTrigger className="h-11">
@@ -128,6 +128,9 @@ export function MainInfoTab({ context }: TabComponentProps) {
                     ))}
                   </SelectContent>
                 </Select>
+                <FormDescription>
+                  Выберите категорию товара
+                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -140,12 +143,12 @@ export function MainInfoTab({ context }: TabComponentProps) {
               <FormItem>
                 <FormLabel>Единица измерения</FormLabel>
                 <Select 
-                onValueChange={(value: string | null) => {
-          if (value) {
-            field.onChange(parseInt(value, 10));
-          }
-        }}
-        value={field.value?.toString() ?? ""}
+                  onValueChange={(value: string) => {
+                    if (value) {
+                      field.onChange(parseInt(value, 10))
+                    }
+                  }}
+                  value={field.value?.toString() ?? ""}
                 >
                   <FormControl>
                     <SelectTrigger className="h-11">
@@ -160,44 +163,49 @@ export function MainInfoTab({ context }: TabComponentProps) {
                     ))}
                   </SelectContent>
                 </Select>
+                <FormDescription>
+                  В чем измеряется товар
+                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
           />
         </div>
 
-<FormField
-  control={form.control}
-  name="global_category_id"
-  render={({ field }) => (
-    <FormItem>
-      <FormLabel>Глобальная категория</FormLabel>
-      <Select 
-        onValueChange={(value: string | null) => {
-          if (value) {
-            field.onChange(parseInt(value, 10));
-          }
-        }}
-        value={field.value?.toString() ?? ""}
-      >
-        <FormControl>
-          <SelectTrigger className="h-11">
-            <SelectValue placeholder="Выберите глобальную категорию" />
-          </SelectTrigger>
-        </FormControl>
-        <SelectContent>
-          <SelectItem value="127">Электроника</SelectItem>
-          <SelectItem value="128">Одежда</SelectItem>
-          <SelectItem value="129">Дом и сад</SelectItem>
-        </SelectContent>
-      </Select>
-      <FormDescription>
-        Глобальная категория для кросс-платформенной синхронизации
-      </FormDescription>
-      <FormMessage />
-    </FormItem>
-  )}
-/>
+        <FormField
+          control={form.control}
+          name="global_category_id"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Глобальная категория</FormLabel>
+              <Select 
+                onValueChange={(value: string) => {
+                  if (value) {
+                    field.onChange(parseInt(value, 10))
+                  }
+                }}
+                value={field.value?.toString() ?? ""}
+              >
+                <FormControl>
+                  <SelectTrigger className="h-11">
+                    <SelectValue placeholder="Выберите глобальную категорию" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="127">Электроника</SelectItem>
+                  <SelectItem value="128">Одежда</SelectItem>
+                  <SelectItem value="129">Дом и сад</SelectItem>
+                  <SelectItem value="130">Спорт</SelectItem>
+                  <SelectItem value="131">Красота</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormDescription>
+                Глобальная категория для кросс-платформенной синхронизации
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
       </CardContent>
     </Card>
   )
